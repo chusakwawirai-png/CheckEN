@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ค้นหารูปพนักงาน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">🔍 ค้นหารูปพนักงาน</h1>
+            <p class="text-gray-600">ใส่ EN พนักงานเพื่อดูรูปภาพ</p>
+        </div>
+
+        <!-- Search Form -->
+        <div class="max-w-lg mx-auto bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="mb-4">
+                <label for="employeeId" class="block text-sm font-semibold text-gray-700 mb-2">
+                    EN พนักงาน
+                </label>
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="employeeId" 
+                        value=""
+                        class="flex-1 px-3 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-base text-center font-mono"
+                        placeholder="ใส่ EN พนักงานเพื่อค้นหา"
+                    >
+                    <button 
+                        onclick="searchImage()"
+                        class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg"
+                    >
+                        ค้นหา
+                    </button>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Image Display -->
+        <div class="max-w-lg mx-auto">
+            <div id="imageContainer" class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div id="loadingState" class="hidden">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                    <p class="text-gray-600">กำลังโหลดรูปภาพ...</p>
+                </div>
+                
+                <div id="imageDisplay" class="hidden">
+                    <img 
+                        id="employeeImage" 
+                        src="https://th1srhrweb01.th.utacgroup.com/hrci/personpicture/.jpg"
+                        alt="รูปพนักงาน"
+                        class="w-80 h-auto rounded-lg shadow-lg mx-auto mb-4"
+                        onload="imageLoaded()"
+                        onerror="imageError()"
+                    >
+                    <p class="text-gray-600">EN พนักงาน: <span id="currentEmployeeId" class="font-semibold"></span></p>
+                </div>
+
+                <div id="errorState" class="hidden">
+                    <div class="text-6xl mb-4">❌</div>
+                    <h3 class="text-xl font-semibold text-red-600 mb-2">ไม่พบรูปภาพ</h3>
+                    <p class="text-gray-600">ไม่สามารถโหลดรูปภาพสำหรับ EN พนักงานนี้ได้</p>
+                </div>
+
+                <div id="emptyState">
+                    <div class="text-6xl mb-4">👤</div>
+                    <h3 class="text-xl font-semibold text-gray-600 mb-2">ค้นหารูปพนักงาน</h3>
+                    <p class="text-gray-500">ใส่ EN พนักงานเพื่อดูรูปภาพ</p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        function searchImage() {
+            const employeeId = document.getElementById('employeeId').value.trim();
+            
+            if (!employeeId) {
+                alert('กรุณาใส่ EN พนักงาน');
+                return;
+            }
+
+            // Show loading state
+            showLoading();
+
+            // Update URL
+            const newUrl = `https://th1srhrweb01.th.utacgroup.com/hrci/personpicture/${employeeId}.jpg`;
+            document.getElementById('currentEmployeeId').textContent = employeeId;
+
+            // Update image
+            const img = document.getElementById('employeeImage');
+            img.src = newUrl;
+            img.alt = `รูปพนักงาน ${employeeId}`;
+        }
+
+        function showLoading() {
+            document.getElementById('loadingState').classList.remove('hidden');
+            document.getElementById('imageDisplay').classList.add('hidden');
+            document.getElementById('errorState').classList.add('hidden');
+            document.getElementById('emptyState').classList.add('hidden');
+        }
+
+        function imageLoaded() {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('imageDisplay').classList.remove('hidden');
+            document.getElementById('errorState').classList.add('hidden');
+            document.getElementById('emptyState').classList.add('hidden');
+        }
+
+        function imageError() {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('imageDisplay').classList.add('hidden');
+            document.getElementById('errorState').classList.remove('hidden');
+            document.getElementById('emptyState').classList.add('hidden');
+        }
+
+
+
+        // Allow Enter key to search
+        document.getElementById('employeeId').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchImage();
+            }
+        });
+
+        // Auto-select text when clicking on input
+        document.getElementById('employeeId').addEventListener('focus', function() {
+            this.select();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969f782375f7894b',t:'MTc1NDMyNTM0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
